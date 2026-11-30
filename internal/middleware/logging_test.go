@@ -1,4 +1,4 @@
-package server_test
+package middleware_test
 
 import (
 	"bytes"
@@ -14,8 +14,8 @@ import (
 	"github.com/stretchr/testify/suite"
 
 	"github.com/profmoo/mnemosyne/gen/api"
+	"github.com/profmoo/mnemosyne/internal/middleware"
 	"github.com/profmoo/mnemosyne/internal/musicbrainz"
-	"github.com/profmoo/mnemosyne/internal/server"
 )
 
 type LoggingSuite struct {
@@ -112,7 +112,7 @@ func (s *LoggingSuite) invoke(request, response any, handlerErr error) loggingEx
 		"/1/submit-listens?token=secret-query", http.NoBody)
 	httpRequest.Header.Set("Authorization", "Token secret-token")
 	recorder := httptest.NewRecorder()
-	handler := server.NewLoggingMiddleware()(
+	handler := middleware.NewLoggingMiddleware()(
 		func(_ context.Context, _ http.ResponseWriter, _ *http.Request, input any) (any, error) {
 			s.Equal(request, input)
 			return response, handlerErr

@@ -14,6 +14,7 @@ import (
 	"github.com/profmoo/mnemosyne/internal/config"
 	"github.com/profmoo/mnemosyne/internal/database"
 	"github.com/profmoo/mnemosyne/internal/matching"
+	"github.com/profmoo/mnemosyne/internal/middleware"
 	"github.com/profmoo/mnemosyne/internal/musicbrainz"
 	"github.com/profmoo/mnemosyne/internal/repository"
 	"github.com/profmoo/mnemosyne/internal/server"
@@ -50,7 +51,7 @@ func main() {
 			server.NewServer,
 			server.NewHandler,
 			server.ConstructMiddlewareStack,
-			server.NewLoggingMiddleware,
+			middleware.NewLoggingMiddleware,
 			server.NewSubmitHandler,
 			server.NewGetListenHandler,
 			server.NewGetListensHandler,
