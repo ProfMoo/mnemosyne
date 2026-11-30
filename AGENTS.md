@@ -12,13 +12,15 @@
 
 ## Contributing
 
+ALL contributions must follow [contributing guidelines](./agents/contributing/contributing.md)
 For writing frontend code, read [frontend.md](.agents/contributing/frontend.md)
 For writing golang code, read [golang.md](.agents/contributing/golang.md)
-For editing or creating configuration, read [configuration](./agents/contributing/configuration.md)
+For editing or creating configuration, read [configuration.md](./agents/contributing/configuration.md)
+For tooling changes or configuration, read [tooling.md](./agents/contributing/tooling.md)
 
 ## Repository Practices
 
-* Each repo contains ONE domain (ex: Webhooks, Wallets, etc.). Repo should contain all code related to that domain.
+* Each repo contains ONE domain (ex: Mnemosyne project, Crypto indexer, etc.). Repo should contain all code related to that domain.
   * A repo can contain numerous individual deployables related to the same domain.
   * Each deployable is defined in `cmd/{deployable_name}` and relies on shared `internal/` packages
   * Each deployable declares a `main.go` in `cmd` that performs ONLY these things: 1. Load in modules. 2. Load in configuration. 3. Start app. NO APPLICATION LOGIC.
@@ -26,10 +28,6 @@ For editing or creating configuration, read [configuration](./agents/contributin
 * Entrypoints: `cmd/{component}/main.go`
 * Dockerfiles: `cmd/{component}/Dockerfile`
 * App configuration: `cmd/{component}/config/` (use `embed.Fs`)
-* Charts/Helm: Use shared chart when able `chart/templates/{component]` - make custom to component if needed.
-* Deployment grouping: A group of components makes one environment configuration
-* For terraform configuration, avoid putting the environment name (ex: dev, staging, production) in the TF resources unless needed for differentiation.
-  * "sandbox" can be OK since we don't separate sandbox into a separate K8s Clusters or AWS Account.
 
 ## Tooling
 
